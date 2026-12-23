@@ -4,6 +4,14 @@
 
 **[Рассчитать бюджет открытия](https://arsebngfd.github.io/mblab-start-guide/)** · **[Узнать, свободен ли ваш город](https://franch-mblab.ru/?utm_source=github&utm_medium=referral&utm_campaign=launch_guide&utm_content=city#request)**
 
+## Сколько пустых часов выдержит ваш центр?
+
+В учебном примере при 12 оплаченных визитах в день остаётся 74 800 ₽ в месяц. При десяти уже не хватает 11 000 ₽. Разница в два визита меняет результат на 85 800 ₽. В расчёте 26 рабочих дней, 440 000 ₽ постоянных расходов и 1 650 ₽ с визита после прямых затрат.
+
+**[Подставить свои цифры](https://arsebngfd.github.io/mblab-start-guide/visit-calculator.html)** · [Решить 13 задач о запуске](cases.md)
+
+Если вы уже выбрали помещение, начните с [сравнения двух адресов](kazan-dva-adresa.md). Если получили смету, проверьте [комплектацию](oshibki-v-smete.md) и [запас денег на полгода](polgoda-do-plyusa.md).
+
 ## Почему стоит выбрать MBLab
 
 ### Больше возможностей, чем у студии с одной услугой
@@ -62,4 +70,4 @@
 
 ## Следующий шаг
 
-[Изучить все десять разборов](https://franch-mblab.ru/blog/?utm_source=github&utm_medium=referral&utm_campaign=launch_guide&utm_content=articles) или [запросить актуальное предложение для своего города](https://franch-mblab.ru/?utm_source=github&utm_medium=referral&utm_campaign=launch_guide&utm_content=offer#request).
+[Открыть библиотеку разборов MBLab](https://franch-mblab.ru/blog/?utm_source=github&utm_medium=referral&utm_campaign=launch_guide&utm_content=articles) или [запросить актуальное предложение для своего города](https://franch-mblab.ru/?utm_source=github&utm_medium=referral&utm_campaign=launch_guide&utm_content=offer#request).

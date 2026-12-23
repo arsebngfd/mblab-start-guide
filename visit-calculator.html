@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>На два визита меньше. Вы ещё в плюсе? · MBLab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#112f36;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1060px,92%);margin:0 auto 38px}header,.row,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:21px 0;border-bottom:1px solid #cddcd8;font-size:14px;color:#496969}header b{font-size:24px;color:#113e43;letter-spacing:-1px}header span{margin-right:auto}button{background:none;border:0;color:#00695d;font:inherit;cursor:pointer;padding:7px 0;text-decoration:underline;text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font-size:clamp(35px,5.4vw,67px);line-height:1.04;letter-spacing:-.05em;margin:28px 0 15px}h1 em{color:#007667;font-style:normal}.lede{color:#42615e;max-width:755px;font-size:18px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr 1.09fr;gap:18px}section{border-radius:24px;padding:clamp(18px,3vw,32px);background:white;min-width:0}
+h2{font-size:23px;letter-spacing:-.025em;line-height:1.2}.row{margin-top:16px}.row label{min-width:0;line-height:1.3;font-weight:550}.pair{flex-shrink:0;position:relative}
+input[type=number]{background:#f3f7f6;color:#12383b;border:1px solid #cbd9d6;border-radius:10px;padding:9px 24px 9px 5px;width:147px;text-align:right;font:600 17px/1.3 "Segoe UI",Arial}
+input:invalid{border-color:#a62732}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #41bc9e;outline-offset:3px}
+.pair span{position:absolute;right:9px;color:#56746e;pointer-events:none}
+small{display:block;color:#546a68;line-height:1.43;font-size:13px;margin-top:8px}.hint{border-top:1px solid #dcE5e4;margin-top:18px;padding-top:13px}
+.results{background:#103941;color:white;display:flex;flex-direction:column;justify-content:center}.results h2{color:#a7e8d3}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 12px;margin:17px 0 5px}.line b{font-size:22px;letter-spacing:-.03em}.track{height:7px;border-radius:20px;overflow:hidden;background:#365860}
+.track i{display:block;height:100%;border-radius:20px;background:#88e6bd}.track i.bad{background:#ffb3a4}
+.diff{margin:23px 0 13px;border-top:1px solid #42646a;padding-top:16px}.diff strong{font-size:clamp(30px,4.1vw,48px);font-weight:600;letter-spacing:-.045em;line-height:1.3;display:block;color:#a7efd3}
+.results small{color:#c6d9d7}.limit{margin:8px 0}.limit b{color:#a7efd3}
+footer{padding:24px 2px;gap:24px}footer p{max-width:649px;line-height:1.5}a{display:inline-block;background:#00695d;color:white;padding:13px 20px;border-radius:13px;text-decoration:none;font-weight:600;text-align:center;flex-shrink:0}
+details{border-top:1px solid #cedfdc;color:#486562;font-size:14px;padding-top:14px}summary{cursor:pointer;color:#144943}details p{max-width:825px;margin-top:12px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}footer{align-items:flex-start;flex-direction:column;gap:14px}.row{font-size:15px}.lede{font-size:16px}.pair input[type=number]{width:134px;font-size:16px}header span{font-size:12px}header{gap:10px}header button{font-size:13px}.line b{font-size:20px}a{width:100%}}
+@media print{body{background:white}button{display:none}.results{background:#fff;color:#123}.results h2,.results small,.limit b,.diff strong{color:#123}.grid{grid-template-columns:1fr 1fr}.track{display:none}section{padding:10px}h1{font-size:35px}}
+</style></head>
+<body><main><header><b>MBLab</b><span><a href="https://github.com/arsebngfd/mblab-start-guide/blob/main/cases.md" style="color:#00695d;background:none;padding:0;text-align:left">Все 13 задач</a></span><button type="button" id="reset">Вернуть пример</button></header>
+<h1>На два визита меньше.<br><em>Вы ещё в плюсе?</em></h1>
+<p class="lede">Посмотрите, что произойдёт с результатом за месяц, если каждый день останутся два пустых окна. В полях — учебный пример. Введите свои цифры.</p>
+<div class="grid"><section><h2>План на месяц</h2>
+<form id="inputs" autocomplete="off">
+<div class="row"><label for="rent">Аренда</label><div class="pair"><input id="rent" type="number" min="0" max="99999999" value="80000" required><span>₽</span></div></div>
+<div class="row"><label for="fixed">Другие постоянные расходы</label><div class="pair"><input id="fixed" type="number" min="0" max="99999999" value="360000" required><span>₽</span></div></div>
+<div class="row"><label for="margin">Остаётся с визита</label><div class="pair"><input id="margin" type="number" min="0" max="9999999" value="1650" required aria-describedby="unit"><span>₽</span></div></div>
+<small id="unit">Средний чек за вычетом расходников, сдельной оплаты и других переменных затрат. Учитывайте каждую статью расходов один раз.</small>
+<div class="row"><label for="days">Рабочих дней</label><div class="pair"><input id="days" type="number" min="1" max="31" value="26" required></div></div>
+<div class="row"><label for="visits">Оплаченных визитов в день</label><div class="pair"><input id="visits" type="number" min="0" max="9999" value="12" required></div></div>
+</form>
+<small class="hint">Данные обрабатываются в браузере. Введённые суммы никуда не отправляются.</small>
+</section>
+<section class="results" aria-live="polite"><h2>Что останется за месяц</h2>
+<p id="err" hidden>Проверьте выделенные поля. Введите целые суммы и количество визитов от нуля, число дней от 1 до 31.</p>
+<div id="report">
+<div class="line"><span id="v1"></span><b id="r1"></b></div><div class="track"><i id="t1"></i></div>
+<div class="line"><span id="v2"></span><b id="r2"></b></div><div class="track"><i id="t2"></i></div>
+<small id="bars"></small>
+<p class="diff">Разница за месяц<strong id="delta"></strong></p>
+<p class="limit" id="limit"></p>
+<small>Оценка до налога на прибыль и платежей по кредиту. Расчёт не прогнозирует доход конкретной точки.</small></div>
+</section></div>
+<footer><p>Материал проекта MBLab. <b>Как заполнить пустые часы?</b> В MBLab можно обсудить несколько направлений в одном центре. Сравните спрос, требования к помещению и затраты на каждую смену.</p><a href="https://franch-mblab.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mblab_choice&amp;utm_content=visit_calc#request" target="_blank" rel="noopener noreferrer">Запросить модель MBLab ↗</a></footer>
+<details><summary>Посмотреть формулы и ограничения</summary>
+<p>Результат месяца = число оплаченных визитов в день × рабочие дни × остаток с визита − аренда − прочие постоянные расходы. Во втором сценарии убираем два визита в день, минимум до нуля. Остаток с визита считаем неизменным.</p>
+<p>Для покрытия расходов делим все постоянные затраты на остаток с визита и округляем вверх до целого визита. Если в центре несколько услуг, используйте средний остаток с учётом их доли в записи. Платежи по запуску и возврат первоначальных вложений в расчёт не входят.</p></details>
+</main><script>
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('ru-RU'), money=x=>num(x)+' ₽';
+function word(n){return n%10===1&&n%100!==11?'оплаченный визит':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'оплаченных визита':'оплаченных визитов'}
+function calc(){
+const valid=$('inputs').checkValidity();$('err').hidden=valid;$('report').hidden=!valid;
+if(!valid)return;
+const [rent,fixed,margin,days,visits]=Array.from($('inputs').elements,e=>e.valueAsNumber);
+const c=rent+fixed, low=Math.max(0,visits-2), amounts=[visits*days*margin,low*days*margin];
+[visits,low].forEach((n,j)=>{
+const i=j+1, r=amounts[j]-c;
+$('v'+i).textContent=(j?'При снижении':'По плану')+' · '+num(n)+' в день';
+$('r'+i).textContent=(r>0?'+':'')+money(r);
+$('t'+i).style.width=(c?Math.min(100,100*amounts[j]/c):0)+'%';
+$('t'+i).classList.toggle('bad',r<0)
+});
+$('bars').textContent=c?'Полосы показывают покрытие постоянных расходов до 100%.':'Постоянные расходы равны нулю.';
+$('delta').textContent=money(amounts[0]-amounts[1]);
+$('limit').innerHTML=!c?'Постоянных расходов нет.':!margin?'При нулевом остатке с визита постоянные расходы покрыть невозможно.':'Чтобы покрыть расходы в '+money(c)+', нужно минимум <b>'+num(Math.ceil(c/margin))+' '+word(Math.ceil(c/margin))+' за месяц</b>.';
+}
+$('inputs').oninput=calc;$('inputs').onsubmit=e=>e.preventDefault();$('reset').onclick=()=>{$('inputs').reset();calc()};calc()
+</script></body></html>
