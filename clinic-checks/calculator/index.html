@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB.Lab · Сверка обращений за смену</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ed;color:#123e3d;font:17px/1.5 system-ui;margin:0}main{max-width:900px;margin:auto;padding:5vw 20px}header{font-weight:730;letter-spacing:1px}h1{font:normal clamp(36px,6vw,58px)/1.07 Georgia;max-width:750px;margin:26px 0 15px}p{max-width:710px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:28px}form,section{background:white;padding:22px;border-radius:20px}section{display:flex;flex-direction:column;background:#113d3e;color:white;justify-content:center}label{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:12px;padding:8px 0;border-bottom:1px solid #e6eceb}input{font:inherit;font-weight:bold;width:90px;padding:8px;border:1px solid #83a29f;border-radius:9px;color:inherit}button{background:#d4efaf;color:#103736;border:none;font:inherit;font-size:14px;padding:12px;border-radius:9px;margin:13px 4px 0 0;cursor:pointer}strong{font-size:4rem;line-height:1.2;color:#deefa9}a{color:#0a605c}h2{font-size:20px;margin-top:27px}small{display:block;color:#546765;margin:24px 0}#note{margin-bottom:0;font-size:15px}#sub{font-size:14px;padding-top:20px;color:#c7e1dc} @media(max-width:680px){article{grid-template-columns:1fr}form,section{padding:16px}}@media print{body{background:white}button{display:none}section,strong,#sub{background:white;color:#113d3e}}
+</style>
+<main><header>MB.Lab　/　ПРАКТИКУМ</header><h1>Кому ещё нужно перезвонить?</h1>
+<p>Выберите одну смену или неделю и одну группу входящих обращений. Введите только количества. Пример условный. Данные не отправляются и не сохраняются.</p>
+<article><form onsubmit="return false" id="f">
+<label>Принято отправок<input type="number" min="0" step="1" value="40" required></label>
+<label>Из них тесты и спам<input type="number" min="0" step="1" value="2" required></label>
+<label>Повторные отправки после очистки<input type="number" min="0" step="1" value="4" required></label>
+<label>Состоялись разговоры, человек<input type="number" min="0" step="1" value="22" required></label>
+<label>Ждут первого разговора по договорённости<input type="number" min="0" step="1" value="8" required></label>
+<label>Закрыты без разговора по известной причине<input type="number" min="0" step="1" value="0" required></label>
+<button type="reset">Вернуть пример</button><button type="button" onclick="window.print()">Распечатать</button></form>
+<section aria-live="polite"><div id="label">Без следующего шага</div><strong id="num">4</strong><div id="sub"></div><p id="note"></p></section></article>
+<h2>Как проверить результат</h2><p>Оставьте одну строку на человека по одному вопросу. Сначала уберите тесты и спам. Из прочих отправок вычтите повторы. Каждого человека учтите ровно один раз. Если уже поговорили и назначили второй звонок, учитывайте только разговор.</p><p>В «ждут» включайте только людей с ответственным и ещё не наступившим сроком. Просроченный звонок без новой договорённости требует разбора. Из остатка исключите закрытые случаи, например письменный отказ от звонка. Если данные пришли из разных источников, сначала проверьте, все ли обращения попали в журнал.</p>
+<p>Разность показывает объём сверки. Она не доказывает потерю продажи. Не загружайте сюда контакты, переписку или сведения о здоровье.</p>
+<small>Материал MB.Lab для предпринимателей. <a href="https://franch-mblab.ru/blog/50-zayavok.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mblab_review_261227&amp;utm_content=calculator_read" target="_blank" rel="noopener noreferrer">Другие примеры учёта обращений</a> · <a href="https://franch-mblab.ru/?article=50-zayavok&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mblab_review_261227&amp;utm_content=funnel_calculator_form#request" target="_blank" rel="noopener noreferrer">Обсудить открытие центра с MB.Lab</a></small>
+</main><script>
+const f=document.querySelector('form'),ins=[...f.querySelectorAll('input')],el=id=>document.getElementById(id);
+function count(a){
+if(a.some(n=>!Number.isSafeInteger(n)||n<0||n>1000000000))return 'Введите целые числа от 0 до 1 000 000 000 во все поля.';
+const [n,t,r,c,b,x]=a,u=n-t-r;
+if(u<0)return 'Тестов и повторов больше, чем входящих отправок.';
+if(c+b+x>u)return 'Группы превышают число уникальных обращений. Проверьте пересечения.';
+return [u,u-c-b-x]}
+function refresh(){const v=count(ins.map(e=>e.valueAsNumber)),ok=Array.isArray(v);el('label').textContent=ok?'Без следующего шага':'Проверьте ввод';el('num').textContent=ok?v[1]:'—';el('sub').textContent=ok?'Уникальных обращений по одному вопросу — '+v[0]+(v[0]?' · На проверку '+(100*v[1]/v[0]).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':''):'';el('note').textContent=!ok?v:!v[0]?'За этот период нет обращений для проверки.':v[1]?'Найдите эти записи. Для каждой назначьте ответственного и срок или укажите причину закрытия.':'Все обращения распределены по статусам. Перепроверьте ближайший обещанный звонок.'}
+f.oninput=refresh;f.onreset=()=>setTimeout(refresh,0);refresh()
+</script></html>
