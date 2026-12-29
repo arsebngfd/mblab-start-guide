@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Расчёт доплаты за пакет MB.Lab</title><style>body{margin:0 auto;max-width:780px;padding:24px 4%;font:17px/1.5 system-ui;color:#522733;background:#f6eeeb}*{box-sizing:border-box}
+.mb .mb-more{box-sizing:border-box;margin:32px 0;padding:clamp(16px,3vw,30px);border:1px solid #e6d6d1;border-radius:20px;background:#fffdfb;color:#522733;line-height:1.55;font-size:clamp(16px,1.3vw,19px);overflow-wrap:anywhere;scroll-margin-top:24px}
+.mb .mb-more h2{margin:0 0 12px;font:600 clamp(21px,2.1vw,29px)/1.22 ManropeSemiBold,Arial,sans-serif}
+.mb .mb-more a{color:#892441;display:block;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mb .mb-more a:focus-visible,.mb .mb-more input:focus-visible{outline:3px solid #943451;outline-offset:3px}
+.mb .mb-more a+a{border-top:1px solid #eddfdb}
+.mb .mb-more a.mb-contact{padding:14px 18px;font:600 16px/1.45 ManropeSemiBold,Arial,sans-serif;background:#82213b;color:white;text-decoration:none;border-radius:14px;width:fit-content;max-width:100%}
+.mb .mb-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:16px}
+.mb .mb-inputs label{font-size:16px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0}
+.mb .mb-inputs input{display:block;width:100%;height:auto;min-width:0;padding:12px;border:1px solid #b29195;border-radius:9px;color:#522733;background:white;font:500 18px/1.4 Arial,sans-serif}
+.mb #mb-threshold{display:block;margin-top:22px;border-radius:14px;padding:18px;background:#f6eeeb;color:#602939;font-weight:600}
+.mb .mb-buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.mb .mb-buy a{display:block;background:#f7efec;padding:16px;border:0;border-radius:14px;color:#762139;font:500 17px/1.4 ManropeSemiBold,Arial,sans-serif}
+.mb .mb-buy small{display:block;font:400 14px/1.4 ManropeRegular,Arial,sans-serif;margin-bottom:8px}
+</style><main class="mb"><small>MB.Lab &nbsp; / &nbsp; Расчёт для покупателя франшизы</small><article><section class="mb-more" id="compare" aria-labelledby="calc-name">
+<h2 id="calc-name">Сколько дополнительных визитов окупят разницу?</h2>
+<p>Задайте срок и сравните два пакета. В примере разница во взносах составляет 300 000 ₽. Если потребуется ремонт, прибавьте только те расходы, которых не будет при выборе младшего пакета.</p>
+<div class="mb-inputs">
+<label>Доплата за пакет, ₽<input type="number" value="300000" min="0" max="100000000" step="1" inputmode="numeric"></label>
+<label>Разовые расходы сверх доплаты, ₽<input type="number" value="0" min="0" max="100000000" step="1" inputmode="numeric"></label>
+<label>Новые расходы в месяц, ₽<input type="number" value="20000" min="0" max="100000000" step="1" inputmode="numeric"></label>
+<label>Остаток с нового визита, ₽<input type="number" value="1500" min="1" max="10000000" step="1" inputmode="numeric"></label>
+<label>Срок возврата доплаты, месяцев<input type="number" value="12" min="1" max="120" step="1" inputmode="numeric"></label>
+</div>
+<output aria-live="polite" id="mb-threshold">Нужно 30 дополнительных визитов в месяц. Цель по сумме до новых постоянных расходов — 45 000 ₽ в месяц.</output>
+<noscript>Для пересчёта включите JavaScript. В примере (300 000 ÷ 12 + 20 000) ÷ 1 500 = 30.</noscript>
+<p>Сложите доплату и разовые расходы, разделите на срок, прибавьте ежемесячные расходы и разделите на остаток с визита после переменных затрат и налогов. Округлите вверх. Если новое направление вытеснит прежние записи, добавьте потерянный ежемесячный доход к расходам.</p>
+<p>Сравните ответ со свободными местами в расписании. Если доступны только 24 визита при необходимых 30, спросите, можно ли подключить направление позже. Расчёт условный, без процентов по кредиту и постепенного роста загрузки.</p>
+<a class="mb-contact" href="https://franch-mblab.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mb_buy_261229&amp;utm_content=calculator#request">Запросить расчёт MB.Lab для своего города →</a>
+<a href="https://franch-mblab.ru/blog/pakety-franshizy.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mb_buy_261229&amp;utm_content=calculator_guide">Сравнить три пакета франшизы MB.Lab</a>
+</section>
+<script id="mb-compare-js">
+(function(){
+ const box=document.getElementById('compare'),fields=Array.from(box.querySelectorAll('input')),out=document.getElementById('mb-threshold');
+ function render(){
+  const numbers=fields.map(f=>f.valueAsNumber);
+  if(fields.some((f,i)=>!Number.isSafeInteger(numbers[i])||numbers[i]<Number(f.min)||numbers[i]>Number(f.max))){
+   out.textContent='Заполните все поля целыми числами. Остаток с визита должен быть положительным, срок — от 1 до 120 месяцев. Расходы могут быть нулевыми.';return;
+  }
+  const [fee,extra,monthly,unit,term]=numbers;
+  const cost=fee+extra+monthly*term;
+  const fmt=v=>v.toLocaleString('ru-RU');
+  out.textContent='Дополнительных визитов в месяц — '+fmt(Math.ceil(cost/(term*unit)))+'. Цель по сумме до новых постоянных расходов — '+fmt(Math.ceil(cost/term))+' ₽ в месяц.';
+ }
+ box.addEventListener('input',render);render();
+})();
+</script>
+</article></main></html>
