@@ -2,6 +2,8 @@
 
 ## Десять решений до покупки франшизы клиники
 
+[Сравнить две сметы построчно](https://arsebngfd.github.io/mblab-start-guide/compare.html) — отметьте, что входит в каждую цену. Получите разницу в рублях и список вопросов по недостающим суммам. Без регистрации, с печатью в PDF.
+
 Если уже получили проект договора, начните с [проверки передачи франшизы](mblab-31-10-handover.md). Если ещё оцениваете помещение, проверьте остаток денег при задержке. При запасе 100 000 ₽ дополнительный месяц расходов в 150 000 ₽ создаст дефицит 50 000 ₽. Это условный пример.
 
 [Проверить бюджет открытия](https://arsebngfd.github.io/mblab-start-guide/reserve.html) · [Рабочий лист для печати и PDF](https://arsebngfd.github.io/mblab-start-guide/reserve.html#sheet) · [Запросить образец договора MB.Lab](https://franch-mblab.ru/?utm_source=github&utm_medium=referral&utm_campaign=mb_guide_261231&utm_content=readme_contract#agreement)
