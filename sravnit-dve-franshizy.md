@@ -39,6 +39,14 @@
 
 </details>
 
+## Один вопрос, который меняет ответ с 15 месяцев до пяти
+
+Кто оплачивает монтаж оборудования? Допустим, в Б монтаж входит во взнос, а в А за ту же работу нужно отдельно заплатить 240 000 ₽ при открытии. Тогда стартовые расходы по этим двум статьям составят 940 000 ₽ в А и 1 060 000 ₽ в Б. Разница сократится до 120 000 ₽. При постоянной выручке 800 000 ₽ в месяц она покроется за пять месяцев. После пятого месяца Б выходит вперёд.
+
+Перед встречей [сравните две сметы по строкам](https://arsebngfd.github.io/mblab-start-guide/compare.html). Если цена монтажа неизвестна, выберите «Уточнить». Если работа уже входит во взнос, отметьте «В цене».
+
+Если один из вариантов — MB.Lab, [запросите образец договора](https://franch-mblab.ru/?utm_source=github&utm_medium=referral&utm_campaign=mb_two_quotes_261231&utm_content=royalty_scope#agreement) и уточните, где в приложении указаны комплектация, сроки и стоимость монтажа. Все суммы в задаче условные.
+
 ---
 
 Материал проекта MBLab. Числа для упражнений условные. [Версия в блоге](https://franch-mblab.ru/blog/sravnit-dve-franshizy.html?utm_source=github&utm_medium=referral&utm_campaign=mblab_choice&utm_content=sravnit-dve-franshizy) · [Все задачи](cases.md) · [Следующий разбор](proverka-minus-20.md) · [Калькулятор загрузки](https://arsebngfd.github.io/mblab-start-guide/visit-calculator.html)
